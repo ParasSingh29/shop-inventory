@@ -4,11 +4,13 @@ from fastapi import FastAPI
 
 from src.database import create_db_and_tables
 from src.routes.product_routes import product_router
+from src.seed import seed_initial_data
 
 #APP STARTUP LIFESPAN
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     create_db_and_tables()
+    seed_initial_data()
     yield
 
 #FASTAPI APP & ROUTER REGISTRATION
